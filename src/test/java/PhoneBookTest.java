@@ -28,7 +28,10 @@ public class PhoneBookTest {
     @Test
     public void testPrintAllNames() {
         PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Ivan", "12345");
+        phoneBook.add("Alex", "54321");
+        phoneBook.add("Oleg", "67890");
         String names = phoneBook.printAllNames();
-        assertNotNull(names);
+        assertEquals("Alex, Ivan, Oleg", names);
     }
 }
