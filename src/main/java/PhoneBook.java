@@ -2,25 +2,22 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PhoneBook {
-    private Map<String, String> contacts = new HashMap<>();
+    private final Map<String, String> nameToNumber = new HashMap<>();
+    private final Map<String, String> numberToName = new HashMap<>();
 
     public int add(String name, String number) {
-        if (!contacts.containsKey(name)) {
-            contacts.put(name, number);
+        if (!nameToNumber.containsKey(name)) {
+            nameToNumber.put(name, number);
+            numberToName.put(number, name);
         }
-        return contacts.size();
+        return nameToNumber.size();
     }
 
     public String findByNumber(String number) {
-        for (Map.Entry<String, String> entry : contacts.entrySet()) {
-            if (entry.getValue().equals(number)) {
-                return entry.getKey();
-            }
-        }
-        return null;
+        return numberToName.getOrDefault(number, null);
     }
 
     public String findByName(String name) {
-        return null;
+        return nameToNumber.getOrDefault(name, null);
     }
 }
