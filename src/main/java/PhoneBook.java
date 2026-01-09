@@ -20,4 +20,8 @@ public class PhoneBook {
     public String findByName(String name) {
         return nameToNumber.getOrDefault(name, null);
     }
+
+    public String printAllNames() {
+        return null;
+    }
 }

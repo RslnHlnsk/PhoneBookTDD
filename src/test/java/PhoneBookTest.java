@@ -24,4 +24,11 @@ public class PhoneBookTest {
         String number = phoneBook.findByName("Ivanko");
         assertEquals("1234567", number);
     }
+
+    @Test
+    public void testPrintAllNames() {
+        PhoneBook phoneBook = new PhoneBook();
+        String names = phoneBook.printAllNames();
+        assertNotNull(names);
+    }
 }
